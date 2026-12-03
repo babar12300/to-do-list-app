@@ -38,4 +38,19 @@ describe('translations', () => {
       }
     }
   });
+
+  it('translates every Google import label in all supported languages', () => {
+    const importKeys = [
+      'importFromGoogle', 'importIntro', 'importUploadTab', 'importPasteTab',
+      'importFileHelp', 'importChooseFile', 'importPastePlaceholder', 'importPreview',
+      'importNothingFound', 'importReadFailed', 'importDone', 'importClear',
+      'importSelectAll', 'importIntoList', 'importButton',
+    ];
+    for (const [language, dictionary] of Object.entries(translations)) {
+      for (const key of importKeys) {
+        expect(dictionary[key], `${key} should be translated for ${language}`).toBeTruthy();
+        expect(dictionary[key], `${key} should not display its key for ${language}`).not.toBe(key);
+      }
+    }
+  });
 });

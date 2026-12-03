@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import { useApp } from '@/context/AppContext';
 import { t, languageNames } from '@/i18n/translations';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
+import { Download } from 'lucide-react';
+import { GoogleImportDialog } from './GoogleImportDialog';
 
 interface Props {
   open: boolean;
@@ -11,6 +15,7 @@ interface Props {
 export function SettingsDialog({ open, onOpenChange }: Props) {
   const { state, dispatch } = useApp();
   const { language } = state;
+  const [googleImportOpen, setGoogleImportOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -34,8 +39,20 @@ export function SettingsDialog({ open, onOpenChange }: Props) {
               </SelectContent>
             </Select>
           </div>
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            onClick={() => {
+              onOpenChange(false);
+              setGoogleImportOpen(true);
+            }}
+          >
+            <Download className="h-4 w-4" />
+            {t(language, 'importFromGoogle')}
+          </Button>
         </div>
       </DialogContent>
+      <GoogleImportDialog open={googleImportOpen} onOpenChange={setGoogleImportOpen} />
     </Dialog>
   );
 }

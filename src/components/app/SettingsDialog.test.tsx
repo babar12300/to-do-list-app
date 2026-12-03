@@ -1,8 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SettingsDialog } from './SettingsDialog';
-import { AppProvider } from '@/context/AppContext';
+import { AppProvider, useApp } from '@/context/AppContext';
 import { mockLocalStorage } from '@/test/helpers';
 
 describe('SettingsDialog', () => {
@@ -40,5 +41,40 @@ describe('SettingsDialog', () => {
     const closeButton = screen.getByRole('button', { name: 'Close' });
     await user.click(closeButton);
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it('opens Google import from Settings and adds the selected pasted tasks', async () => {
+    const user = userEvent.setup();
+
+    function SettingsHarness() {
+      const [open, setOpen] = useState(true);
+      return <SettingsDialog open={open} onOpenChange={setOpen} />;
+    }
+
+    function TaskState() {
+      const { state } = useApp();
+      return <output data-testid="task-state">{JSON.stringify(state.tasks)}</output>;
+    }
+
+    render(
+      <AppProvider>
+        <SettingsHarness />
+        <TaskState />
+      </AppProvider>
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Import from Google' }));
+    expect(await screen.findByText('Bring in Google Tasks or Google Keep items from an export or pasted text.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Paste text' }));
+    await user.type(screen.getByRole('textbox', { name: 'Paste text' }), 'Plan review\n- [x] Send recap');
+    await user.click(screen.getByRole('button', { name: 'Preview tasks' }));
+    expect(screen.getByText('Plan review')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Import 2 tasks' }));
+
+    const tasks = JSON.parse(screen.getByTestId('task-state').textContent ?? '[]');
+    expect(tasks).toEqual(expect.arrayContaining([
+      expect.objectContaining({ title: 'Plan review', completed: false }),
+      expect.objectContaining({ title: 'Send recap', completed: true }),
+    ]));
   });
 });

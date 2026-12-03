@@ -21,3 +21,6 @@
 # Selective guest task transfer
 - [x] Let guests select tasks during signup, preserving only selected tasks and their lists.
 - [x] Tests cover selection, account binding, one-time import, and existing-task preservation; phone/desktop selection checked; real authenticated import survived reload. Signup confirmation response was simulated, not email delivery.
+
+# Google task import
+- [ ] Add Google import to Settings, translate all visible labels, and verify importing through the app.
