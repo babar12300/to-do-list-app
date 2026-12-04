@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { useState } from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SettingsDialog } from './SettingsDialog';
 import { AppProvider, useApp } from '@/context/AppContext';
@@ -66,9 +66,12 @@ describe('SettingsDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Import from Google' }));
     expect(await screen.findByText('Bring in Google Tasks or Google Keep items from an export or pasted text.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Paste text' }));
-    await user.type(screen.getByRole('textbox', { name: 'Paste text' }), 'Plan review\n- [x] Send recap');
+    const pasteField = screen.getByRole('textbox', { name: 'Paste text' });
+    fireEvent.change(pasteField, { target: { value: 'Plan review\n- [x] Send recap' } });
+    expect(pasteField).toHaveValue('Plan review\n- [x] Send recap');
     await user.click(screen.getByRole('button', { name: 'Preview tasks' }));
     expect(screen.getByText('Plan review')).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toHaveTextContent('Inbox');
     await user.click(screen.getByRole('button', { name: 'Import 2 tasks' }));
 
     const tasks = JSON.parse(screen.getByTestId('task-state').textContent ?? '[]');

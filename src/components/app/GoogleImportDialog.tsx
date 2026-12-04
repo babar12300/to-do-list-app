@@ -141,7 +141,8 @@ export function GoogleImportDialog({ open, onOpenChange }: Props) {
               <Select value={listId} onValueChange={setListId}>
                 <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  {state.lists.map(l => (
+                  <SelectItem value="inbox">{t(lang, 'inbox')}</SelectItem>
+                  {state.lists.filter(l => l.id !== 'inbox').map(l => (
                     <SelectItem key={l.id} value={l.id}>{l.emoji ? `${l.emoji} ` : ''}{l.name}</SelectItem>
                   ))}
                 </SelectContent>
