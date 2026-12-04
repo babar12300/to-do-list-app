@@ -16,23 +16,24 @@ export type Database = {
     Tables: {
       account_plans: {
         Row: {
-          lists: Json
+          lists: NonNullable<Json>
           revision: number
-          tasks: Json
+          tasks: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          lists?: Json
+          lists?: NonNullable<Json>
           revision?: number
-          tasks?: Json
+          tasks?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
-          lists?: Json
+          lists?: NonNullable<Json>
           revision?: number
-          tasks?: Json
+          tasks?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -45,6 +46,7 @@ export type Database = {
           display_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_path?: string | null
           created_at?: string
@@ -67,9 +69,9 @@ export type Database = {
       save_account_plan: {
         Args: { expected_revision: number; new_lists: Json; new_tasks: Json }
         Returns: {
-          lists: Json
+          lists: NonNullable<Json>
           revision: number
-          tasks: Json
+          tasks: NonNullable<Json>
           updated_at: string
           user_id: string
         }[]
