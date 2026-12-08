@@ -24,3 +24,7 @@
 
 # Google task import
 - [x] Add Google import to Settings, translate all visible labels, and verify importing through the app.
+
+# Direct Google Tasks import
+- [ ] Add per-user Google Tasks access and import alongside Takeout, then verify the flow.
+- [ ] Waiting for approval of the one-time Google Cloud authorization setup; no Google Tasks connector is available.
